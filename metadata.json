@@ -1,0 +1,12 @@
+{
+  "name": "AR-RIDES",
+  "description": "Nepal's premier luxury 3D mobility portal and intelligent ride-hailing network.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

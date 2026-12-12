@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated rider profile storing basic account information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth user identifier", "maxLength": 128 },
+        "email": { "type": "string", "description": "User email address", "maxLength": 256 },
+        "displayName": { "type": "string", "description": "User display name", "maxLength": 120 },
+        "photoURL": { "type": "string", "description": "User avatar photo URL", "maxLength": 1024 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Profile creation timestamp" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Ride booking record for riders in Kathmandu Valley",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ride identifier", "maxLength": 128 },
+        "userId": { "type": "string", "description": "Rider user identifier", "maxLength": 128 },
+        "pickupName": { "type": "string", "description": "Pickup spot name", "maxLength": 160 },
+        "pickupAddress": { "type": "string", "description": "Pickup detailed address", "maxLength": 256 },
+        "dropoffName": { "type": "string", "description": "Dropoff destination name", "maxLength": 160 },
+        "dropoffAddress": { "type": "string", "description": "Dropoff detailed address", "maxLength": 256 },
+        "fareNpr": { "type": "number", "description": "Total ride fare in Nepalese Rupees" },
+        "rideTier": { "type": "string", "description": "Vehicle tier: moto, economy, comfort, delivery, suv", "maxLength": 50 },
+        "status": { "type": "string", "description": "Ride status: COMPLETED, CANCELLED, IN_PROGRESS", "maxLength": 30 },
+        "driverName": { "type": "string", "description": "Name of driver assigned", "maxLength": 120 },
+        "rating": { "type": "number", "description": "Passenger rating (1 to 5)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Ride booking timestamp" }
+      },
+      "required": ["id", "userId", "pickupName", "dropoffName", "fareNpr", "status", "createdAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Registered driver partner profile with vehicle and verification details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique driver ID", "maxLength": 128 },
+        "fullName": { "type": "string", "description": "Full legal name of driver", "maxLength": 120 },
+        "phone": { "type": "string", "description": "Driver mobile contact phone number", "maxLength": 24 },
+        "vehicleModel": { "type": "string", "description": "Make and model of vehicle", "maxLength": 80 },
+        "licenseNumber": { "type": "string", "description": "Driver license registration number", "maxLength": 80 },
+        "photoBase64": { "type": "string", "description": "Base64 encoded profile photo data string" },
+        "status": { "type": "string", "description": "Account status: pending, active, offline", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Application registration timestamp" }
+      },
+      "required": ["id", "fullName", "phone", "vehicleModel", "licenseNumber"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Private rider account profile restricted to owner"
+    },
+    "/rides/{rideId}": {
+      "schema": "Ride",
+      "description": "Individual trip records associated with authenticated riders"
+    },
+    "/drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Driver partner registry and vehicle details"
+    }
+  }
+}
